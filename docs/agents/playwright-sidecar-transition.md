@@ -6,6 +6,27 @@ Move Openmation replay from selector-heavy extension code toward a local Playwri
 
 The immediate problem is that the local/non-AI replay path does not have enough stable context to choose the same element the user chose during recording. On dynamic apps like GitHub, a recording can click `ISSUE_TEMPLATE`, but replay can resolve the selector or coordinates to `workflows` after layout, focus, or DOM state changes.
 
+## Current Branch Status
+
+The first sidecar slice exists at `playwright-sidecar/`.
+
+Implemented:
+
+- local HTTP server
+- `GET /health`
+- `GET /local/playwright/health`
+- `POST /replay`
+- `POST /local/playwright/replay`
+- manual Playwright replay runner for `click`, `fill`, `press`, `select`, `navigate`, and `wait`
+- optional Playwright trace output through the `trace` request flag
+
+Not implemented yet:
+
+- extension-side health detection
+- extension-side replay routing to the sidecar
+- Playwright/codegen-style recording
+- shared automation schema changes for Playwright actions
+
 ## Current Execution Flow
 
 ### Recording
