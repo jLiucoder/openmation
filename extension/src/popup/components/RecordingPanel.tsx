@@ -3,6 +3,7 @@ import { Circle, ExternalLink } from "lucide-react";
 import { Button } from "./ui/button";
 import { Switch } from "./ui/switch";
 import { getAISettings, updateAISettings } from "@/lib/storage";
+import { PlaywrightSidecarStatus } from "./PlaywrightSidecarStatus";
 
 interface RecordingPanelProps {
   onRecordingChange: (isRecording: boolean) => void;
@@ -166,6 +167,7 @@ export function RecordingPanel({
         </div>
         <Switch checked={aiEnabled} onCheckedChange={handleAIModeToggle} />
       </div>
+      <PlaywrightSidecarStatus />
       <Button
         onClick={startRecording}
         className="w-full h-12 gap-3 text-sm font-medium rounded-xl border border-border bg-background hover:bg-secondary text-foreground"

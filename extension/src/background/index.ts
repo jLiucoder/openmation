@@ -18,6 +18,7 @@ import {
   getActiveAIApiKey,
 } from "@/lib/storage";
 import { API_BASE_URL } from "@/lib/api";
+import { checkPlaywrightSidecar } from "@/lib/playwrightSidecar";
 import { generateId } from "@/lib/utils";
 import { getAIProvider } from "@/lib/ai/provider";
 import type {
@@ -447,6 +448,10 @@ async function handleMessage(
       const automation = (message as { automation: Automation }).automation;
       const result = await executeAutomation(automation);
       return result;
+    }
+
+    case "CHECK_PLAYWRIGHT_SIDECAR": {
+      return checkPlaywrightSidecar();
     }
 
     case "AUTOMATION_PROGRESS": {

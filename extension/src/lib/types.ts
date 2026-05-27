@@ -279,7 +279,8 @@ export type MessageType =
   | { type: "AI_FIND_ELEMENT"; request: AIFindElementRequest }
   | { type: "AI_DESCRIBE_ACTION"; request: AIDescribeActionRequest }
   | { type: "AI_TEST_CONNECTION" }
-  | { type: "GET_AI_STATUS" };
+  | { type: "GET_AI_STATUS" }
+  | { type: "CHECK_PLAYWRIGHT_SIDECAR" };
 
 export interface CronPreset {
   label: string;
